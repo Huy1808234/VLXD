@@ -1,0 +1,164 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #191c1e;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.inputWrapper:focus-within {
+  border-color: #005daa;
+  box-shadow: 0 0 0 2px rgba(0, 93, 170, 0.2);
+}
+
+.inputIcon {
+  width: 18px;
+  height: 18px;
+  color: #707785;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+
+.input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #191c1e;
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgba(112, 119, 133, 0.6);
+}
+
+.passwordToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-left: 0.5rem;
+  color: #707785;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.passwordToggle:hover {
+  color: #191c1e;
+}
+
+.toggleIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.optionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: #555e6c;
+  user-select: none;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid #c0c7d6;
+  accent-color: #005daa;
+  cursor: pointer;
+}
+
+.forgotPasswordLink {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #005daa;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.forgotPasswordLink:hover {
+  color: #0075d5;
+  text-decoration: underline;
+}
+
+.errorMessage {
+  background-color: #ffdad6;
+  color: #ba1a1a;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+  border: 1px solid rgba(186, 26, 26, 0.2);
+}
+
+.submitButton {
+  width: 100%;
+  background-color: #005daa;
+  border: 1px solid #005daa;
+  color: #ffffff;
+  padding: 0.55rem 1rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.045);
+  transition: all 0.2s ease-in-out;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: #0075d5;
+  border-color: #0075d5;
+}
+
+.submitButton:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.buttonSpinner {
+  margin-right: 0.5rem;
+}

@@ -1,0 +1,168 @@
+.pageContainer {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f7f9fc;
+  color: #191c1e;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.backgroundLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.backgroundImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mainContent {
+  position: relative;
+  z-index: 10;
+  flex: 1 1 0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .mainContent {
+    padding: 2rem 1.5rem;
+  }
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e0e3e6;
+  box-shadow: 0 1px 2px -2px rgba(0, 0, 0, 0.16), 0 3px 6px 0 rgba(0, 0, 0, 0.12), 0 5px 12px 4px rgba(0, 0, 0, 0.09);
+  padding: 2rem 1.75rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .loginCard {
+    padding: 2.25rem 2.25rem;
+  }
+}
+
+.brandingHeader {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.brandTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.brandIcon {
+  color: #005daa;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.brandTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #191c1e;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.cardHeading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #191c1e;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.cardSubtitle {
+  font-size: 0.875rem;
+  color: #555e6c;
+  margin: 0;
+}
+
+.cardFooter {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e0e3e6;
+  text-align: center;
+}
+
+.supportPrompt {
+  font-size: 0.8125rem;
+  color: #707785;
+  margin: 0 0 0.5rem 0;
+}
+
+.supportActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.supportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #191c1e;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.supportLink:hover {
+  color: #005daa;
+}
+
+.supportLinkIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.divider {
+  color: #c0c7d6;
+  font-size: 0.875rem;
+  user-select: none;
+}
+
+.pageFooter {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  background-color: transparent;
+}
+
+.copyrightText {
+  font-size: 0.75rem;
+  color: #707785;
+  margin: 0;
+}
