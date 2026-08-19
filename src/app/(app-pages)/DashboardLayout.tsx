@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react';
 import { Layout, theme, ConfigProvider } from 'antd';
-import styles from './ClientDashboardLayout.module.css';
+import styles from '../../components/layout/Layout.module.css';
 import { DashboardSidebar } from '../../components/layout/sidebar';
 import { DashboardHeader } from '../../components/layout/header';
+import type { UserRBAC } from '../../lib/rbac';
 
 const { Content } = Layout;
 
@@ -12,16 +13,18 @@ export function ClientDashboardLayout({
   children,
   displayName,
   userEmail,
+  rbac,
 }: {
   children: React.ReactNode;
   displayName: string;
   userEmail: string;
+  rbac: UserRBAC;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false); // Chế độ tối
 
   const {
-    token: { colorBgContainer, borderRadiusLG },
+    token: { colorBgContainer },
   } = theme.useToken();
 
   return (
@@ -36,7 +39,7 @@ export function ClientDashboardLayout({
     >
       <Layout className={styles.layoutWrapper}>
         {/* SIDER CỐ ĐỊNH BÊN TRÁI */}
-        <DashboardSidebar collapsed={collapsed} />
+        <DashboardSidebar collapsed={collapsed} rbac={rbac} />
 
         {/* KHU VỰC BÊN PHẢI */}
         <Layout className={styles.rightLayout} style={{ background: colorBgContainer }}>
@@ -48,6 +51,7 @@ export function ClientDashboardLayout({
             userEmail={userEmail}
             isDarkMode={isDarkMode}
             setIsDarkMode={setIsDarkMode}
+            rbac={rbac}
           />
 
           {/* CONTENT CÓ THANH CUỘN ĐỘC LẬP */}

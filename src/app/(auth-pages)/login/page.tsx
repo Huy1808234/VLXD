@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import { LoginForm } from '../../../components/auth/login-form'
-import { Boxes, Headphones, KeyRound } from 'lucide-react'
+import { Boxes } from 'lucide-react'
 import styles from './login.module.css'
 
 export const metadata: Metadata = {

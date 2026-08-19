@@ -51,7 +51,7 @@ export function LoginForm() {
             placeholder="Email@gmail.com"
             required
             type="text"
-            defaultValue={(state as any)?.payload?.email || ''}
+            defaultValue={state?.payload?.email || ''}
           />
         </div>
       </div>

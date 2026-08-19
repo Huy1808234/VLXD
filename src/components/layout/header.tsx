@@ -1,18 +1,30 @@
-import React from 'react';
-import { Layout, Dropdown, Space, Avatar, Button, theme, MenuProps } from 'antd';
+import { Avatar, Breadcrumb, Button, Dropdown, Layout, Space, Tag } from 'antd';
+import type { MenuProps } from 'antd';
 import {
-  MenuUnfoldOutlined,
-  MenuFoldOutlined,
-  UserOutlined,
-  LogoutOutlined,
-  SettingOutlined,
-  BulbOutlined,
+  BellOutlined,
   BulbFilled,
+  BulbOutlined,
+  LogoutOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  SettingOutlined,
+  UserOutlined,
 } from '@ant-design/icons';
+import { usePathname } from 'next/navigation';
 import { LogoutButton } from '../auth/logout-button';
 import styles from './Layout.module.css';
+import type { UserRBAC } from '../../lib/rbac';
 
 const { Header } = Layout;
+
+const breadcrumbMap: Record<string, { title: string; parent?: string }> = {
+  '/': { title: 'Tổng quan' },
+  '/cong-no-khach-hang': { title: 'Công nợ khách' },
+  '/ban-hang': { title: 'Bán hàng & kho' },
+  '/mua-hang': { title: 'Mua hàng & công nợ' },
+  '/hoa-don-thue': { title: 'Hóa đơn VAT' },
+  '/he-thong/phan-quyen': { parent: 'Hệ thống', title: 'Người dùng & phân quyền' },
+};
 
 export function DashboardHeader({
   collapsed,
@@ -21,6 +33,7 @@ export function DashboardHeader({
   userEmail,
   isDarkMode,
   setIsDarkMode,
+  rbac,
 }: {
   collapsed: boolean;
   setCollapsed: (collapsed: boolean) => void;
@@ -28,10 +41,10 @@ export function DashboardHeader({
   userEmail: string;
   isDarkMode: boolean;
   setIsDarkMode: (isDark: boolean) => void;
+  rbac?: UserRBAC;
 }) {
-  const {
-    token: { colorBgContainer },
-  } = theme.useToken();
+  const pathname = usePathname();
+  const breadcrumb = breadcrumbMap[pathname] ?? { title: 'VLXD Thống Nhất' };
 
   const userMenuItems: MenuProps['items'] = [
     {
@@ -55,38 +68,36 @@ export function DashboardHeader({
   ];
 
   return (
-    <Header
-      className={styles.header}
-      style={{ 
-        background: colorBgContainer,
-        borderBottom: isDarkMode ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0, 0, 0, 0.06)' 
-      }}
-    >
+    <Header className={styles.header}>
       <div className={styles.headerLeft}>
         <Button
           type="text"
           icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
           onClick={() => setCollapsed(!collapsed)}
           className={styles.collapseButton}
+          aria-label={collapsed ? 'Mở sidebar' : 'Thu gọn sidebar'}
+        />
+        <Breadcrumb
+          className={styles.breadcrumb}
+          items={breadcrumb.parent ? [{ title: breadcrumb.parent }, { title: breadcrumb.title }] : [{ title: breadcrumb.title }]}
         />
       </div>
 
       <div className={styles.headerRight}>
-        <Space size="middle">
-          <Button
-            type="text"
-            shape="circle"
-            icon={isDarkMode ? <BulbFilled style={{ color: '#faad14' }} /> : <BulbOutlined />}
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            title={isDarkMode ? "Chế độ Sáng" : "Chế độ Tối"}
-          />
-          <Dropdown menu={{ items: userMenuItems }} trigger={['click']}>
+        {rbac?.roleName ? <Tag className={styles.roleTag} color={rbac.roleName === 'Admin' ? 'red' : 'blue'}>{rbac.roleName}</Tag> : null}
+        <Button type="text" shape="circle" className={styles.iconButton} icon={<BellOutlined />} aria-label="Thông báo" />
+        <Button
+          type="text"
+          shape="circle"
+          className={styles.iconButton}
+          icon={isDarkMode ? <BulbFilled style={{ color: '#d9a441' }} /> : <BulbOutlined />}
+          onClick={() => setIsDarkMode(!isDarkMode)}
+          aria-label={isDarkMode ? 'Chế độ sáng' : 'Chế độ tối'}
+        />
+        <Dropdown menu={{ items: userMenuItems }} trigger={['click']}>
           <div className={styles.userInfo}>
-            <Space>
-              <Avatar
-                icon={<UserOutlined />}
-                style={{ backgroundColor: '#005daa' }}
-              />
+            <Space size={10}>
+              <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#075da8' }} />
               <div className={styles.userText}>
                 <span className={styles.userName}>{displayName}</span>
                 <span className={styles.userEmail}>{userEmail}</span>
@@ -94,7 +105,6 @@ export function DashboardHeader({
             </Space>
           </div>
         </Dropdown>
-        </Space>
       </div>
     </Header>
   );

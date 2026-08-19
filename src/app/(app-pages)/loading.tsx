@@ -12,7 +12,7 @@ export default function Loading() {
         width: '100%'
       }}
     >
-      <Spin size="large" tip="Loading..." />
+      <Spin size="large" description="Loading..." />
     </div>
   );
 }

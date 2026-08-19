@@ -4,20 +4,22 @@
 }
 
 .sider {
-  overflow: auto;
   height: 100vh;
   position: sticky;
   top: 0;
   left: 0;
+  overflow: auto;
+  background: #ffffff;
+  border-right: 1px solid #e3e9f0;
 }
 
 .logo {
-  height: 64px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-weight: bold;
+  padding: 10px 14px;
+  border-bottom: 1px solid #edf1f5;
   transition: all 0.2s;
   white-space: nowrap;
   overflow: hidden;
@@ -31,17 +33,32 @@
   font-size: 18px;
 }
 
+.logoImage {
+  width: 100%;
+  max-width: 176px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.logoImageCollapsed {
+  max-width: 42px;
+  height: 42px;
+}
+
 .rightLayout {
   flex: 1;
   overflow: hidden;
+  background: #f5f7fa;
 }
 
 .header {
-  padding: 0 16px;
+  height: 64px;
+  padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #f0f0f0;
+  background: #ffffff;
+  border-bottom: 1px solid #e3e9f0;
   z-index: 1;
 }
 
@@ -52,36 +69,39 @@
 }
 
 .collapseButton {
-  font-size: 16px;
-  width: 64px;
-  height: 64px;
-  margin-left: -16px;
+  width: 40px;
+  height: 40px;
+  color: #34495e;
 }
 
-.headerTitle {
-  font-weight: 600;
-  font-size: 16px;
+.breadcrumb :global(.ant-breadcrumb) {
+  color: #6b7b8d;
+  font-size: 13px;
 }
 
-.statusBadge {
-  background: #dcfce7;
-  color: #166534;
-  padding: 2px 8px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 500;
+.breadcrumb :global(.ant-breadcrumb-link:last-child) {
+  color: #102a43;
+  font-weight: 650;
 }
 
 .headerRight {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
 }
 
 .userInfo {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.userInfo:hover {
+  background: #f3f7fb;
 }
 
 .userText {
@@ -92,17 +112,79 @@
 
 .userName {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+  color: #102a43;
 }
 
 .userEmail {
   font-size: 12px;
-  color: #888;
+  color: #6b7b8d;
 }
 
 .content {
-  margin: 24px 16px;
-  padding: 24px;
+  margin: 0;
+  padding: 0;
   overflow: auto;
   flex: 1;
+  background: #f5f7fa;
+}
+
+.roleTag {
+  margin: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.iconButton {
+  color: #34495e;
+}
+
+.sidebarMenu {
+  padding: 12px 8px;
+  border-inline-end: 0 !important;
+}
+
+.sidebarMenu :global(.ant-menu-item),
+.sidebarMenu :global(.ant-menu-submenu-title) {
+  height: 42px;
+  margin-inline: 0;
+  margin-block: 3px;
+  border-radius: 8px;
+  color: #27394f;
+}
+
+.sidebarMenu :global(.ant-menu-item-selected) {
+  background: #eaf4ff;
+  color: #075da8;
+  font-weight: 700;
+}
+
+.sidebarMenu :global(.ant-menu-item-selected::after) {
+  display: none;
+}
+
+.sidebarMenu :global(.ant-menu-item-group-title) {
+  padding: 14px 16px 6px;
+  color: #7a8795;
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+  .userEmail {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    padding: 0 12px;
+  }
+
+  .breadcrumb {
+    display: none;
+  }
 }

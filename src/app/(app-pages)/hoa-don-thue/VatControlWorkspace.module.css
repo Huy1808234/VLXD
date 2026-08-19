@@ -1,0 +1,164 @@
+.page {
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.title {
+  color: #182230;
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.subtitle {
+  color: #667085;
+  font-size: 14px;
+  margin: 8px 0 0;
+  max-width: 860px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.metricCard {
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  padding: 14px 16px;
+  min-height: 100px;
+}
+
+.metricLabel {
+  color: #667085;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.metricValue {
+  color: #101828;
+  font-size: 24px;
+  font-weight: 760;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.metricHint {
+  color: #667085;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.surface {
+  background: #ffffff;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.toolbarTitle {
+  color: #182230;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.toolbarMeta {
+  color: #667085;
+  font-size: 12px;
+}
+
+.lineGrid {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(160px, 1.2fr) minmax(90px, 0.7fr) minmax(100px, 0.8fr) minmax(86px, 0.7fr) 36px;
+  gap: 8px;
+  align-items: start;
+}
+
+.matchGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.muted {
+  color: #667085;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 1280px) {
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .matchGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 16px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .lineGrid {
+    grid-template-columns: 1fr;
+  }
+}

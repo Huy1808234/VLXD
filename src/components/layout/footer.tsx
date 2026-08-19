@@ -14,7 +14,7 @@ export function DashboardFooter() {
         background: 'transparent',
       }}
     >
-      VLXD Thống Nhất ©{new Date().getFullYear()} - Hệ thống quản lý ERP chuyên nghiệp
+      VLXD Thống Nhất ©<span suppressHydrationWarning>{new Date().getFullYear()}</span> - Hệ thống quản lý ERP Vật Liệu Xây Dựng Thống Nhất
     </Footer>
   );
 }

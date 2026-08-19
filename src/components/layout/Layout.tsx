@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Layout, theme, ConfigProvider } from 'antd';
+import { ConfigProvider, Layout, theme } from 'antd';
 import styles from './Layout.module.css';
 import { DashboardSidebar } from './sidebar';
 import { DashboardHeader } from './header';
 import { DashboardFooter } from './footer';
+import type { UserRBAC } from '../../lib/rbac';
 
 const { Content } = Layout;
 
@@ -13,41 +14,39 @@ export function ClientDashboardLayout({
   children,
   displayName,
   userEmail,
+  rbac,
 }: {
   children: React.ReactNode;
   displayName: string;
   userEmail: string;
+  rbac: UserRBAC;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
-
-  const {
-    token: { colorBgContainer, borderRadiusLG },
-  } = theme.useToken();
 
   return (
     <ConfigProvider
       theme={{
         algorithm: isDarkMode ? theme.darkAlgorithm : theme.defaultAlgorithm,
         token: {
-          colorPrimary: '#005daa', // Đổi màu chủ đạo (Primary color) theo branding của bạn
-          borderRadius: 5,
+          colorPrimary: '#075da8',
+          colorInfo: '#075da8',
+          colorBgLayout: '#f5f7fa',
+          colorBorder: '#e1e7ef',
+          borderRadius: 8,
         },
       }}
     >
       <Layout className={styles.layoutWrapper}>
-        {/* SIDER CỐ ĐỊNH BÊN TRÁI */}
-        <DashboardSidebar collapsed={collapsed} />
+        <DashboardSidebar collapsed={collapsed} rbac={rbac} />
 
-        {/* KHU VỰC BÊN PHẢI */}
         <Layout
           className={styles.rightLayout}
           style={{
-            background: isDarkMode ? '#141414' : '#ffffff',
-            borderLeft: isDarkMode ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0, 0, 0, 0.06)'
+            background: isDarkMode ? '#141414' : '#f5f7fa',
+            borderLeft: isDarkMode ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0, 0, 0, 0.06)',
           }}
         >
-          {/* HEADER CỐ ĐỊNH */}
           <DashboardHeader
             collapsed={collapsed}
             setCollapsed={setCollapsed}
@@ -55,20 +54,18 @@ export function ClientDashboardLayout({
             userEmail={userEmail}
             isDarkMode={isDarkMode}
             setIsDarkMode={setIsDarkMode}
+            rbac={rbac}
           />
 
-          {/* CONTENT CÓ THANH CUỘN ĐỘC LẬP */}
           <Content
             className={styles.content}
             style={{
-              background: isDarkMode ? '#2c2b2bff' : '#fcf9f9ff',
-              borderRadius: borderRadiusLG,
+              background: isDarkMode ? '#2c2b2bff' : '#f5f7fa',
             }}
           >
             {children}
           </Content>
 
-          {/* FOOTER */}
           <DashboardFooter />
         </Layout>
       </Layout>

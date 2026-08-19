@@ -1,0 +1,282 @@
+.page {
+  display: flex;
+  min-height: calc(100vh - 64px);
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: #f5f7fa;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.breadcrumb {
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.title {
+  margin: 0;
+  color: #0f1f33;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.18;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: #5f6f84;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metricCard {
+  display: flex;
+  gap: 12px;
+  min-height: 106px;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(15, 31, 51, 0.04);
+}
+
+.metricIcon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eef5ff;
+  color: #0b66c3;
+  font-size: 18px;
+}
+
+.metricLabel {
+  color: #53657a;
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.metricValue {
+  margin-top: 8px;
+  color: #0f1f33;
+  font-size: 26px;
+  font-weight: 760;
+  line-height: 1;
+}
+
+.metricHint {
+  margin-top: 8px;
+  color: #748499;
+  font-size: 12px;
+}
+
+.surface {
+  overflow: hidden;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 31, 51, 0.04);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #edf1f5;
+  padding: 14px 16px;
+}
+
+.toolbarLeft,
+.toolbarRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.search {
+  width: 320px;
+}
+
+.chipBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px 0;
+}
+
+.tableWrap {
+  padding: 12px 16px 16px;
+}
+
+.orderCode {
+  color: #0b66c3;
+  font-weight: 700;
+}
+
+.muted {
+  color: #748499;
+}
+
+.money {
+  display: block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.customerBlock,
+.addressBlock {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.strong {
+  color: #0f1f33;
+  font-weight: 650;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.drawerTitle {
+  margin: 0 0 8px;
+  color: #0f1f33;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.drawerSection {
+  border-top: 1px solid #edf1f5;
+  padding-top: 16px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.detailItem {
+  border: 1px solid #e6edf4;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.detailLabel {
+  margin-bottom: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.detailValue {
+  color: #0f1f33;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.formPage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: #f5f7fa;
+}
+
+.formSurface {
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  background: #fff;
+  padding: 18px;
+  box-shadow: 0 1px 2px rgba(15, 31, 51, 0.04);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lineGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) minmax(92px, 0.6fr) minmax(130px, 0.8fr) minmax(105px, 0.65fr) minmax(120px, 0.7fr) 36px;
+  gap: 8px;
+  align-items: start;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #edf1f5;
+  padding-top: 16px;
+}
+
+@media (max-width: 1280px) {
+  .summaryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .page,
+  .formPage {
+    padding: 18px;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search {
+    width: 280px;
+  }
+
+  .lineGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .summaryGrid,
+  .detailGrid,
+  .formGrid,
+  .lineGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar,
+  .toolbarLeft,
+  .toolbarRight,
+  .search {
+    width: 100%;
+  }
+}
